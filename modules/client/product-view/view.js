@@ -1,5 +1,7 @@
 import { db } from '../../../config/firebase-config.js';
 import { doc, getDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { showToast } from '../../../utils/toast.js';
+import { imgAttr } from '../../../utils/image-helper.js';
 
 let currentProduct = {};
 
@@ -41,7 +43,10 @@ function renderProductDetails(p) {
         'jewelry': 'গয়না'
     };
 
-    document.getElementById('view-img').src = p.image;
+    const imgEl = document.getElementById('view-img');
+    imgEl.src = p.image || '/assets/placeholder-product.jpg';
+    imgEl.setAttribute('loading', 'lazy');
+    imgEl.onerror = () => { imgEl.src = '/assets/placeholder-product.jpg'; };
     document.getElementById('view-name').innerText = p.name;
     document.getElementById('view-price').innerText = p.price;
     document.getElementById('view-category').innerText = categoryMap[p.category] || p.category;
@@ -94,12 +99,12 @@ async function submitOrder(e) {
     try {
         await addDoc(collection(db, "orders"), orderData);
         
-        alert("✅ আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।");
+        showToast('✅ আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে! আমরা শীঘ্রই যোগাযোগ করব।', 'success', 5000);
         closeModal();
         e.target.reset();
     } catch (error) {
         console.error(error);
-        alert("অর্ডার করতে সমস্যা হয়েছে।");
+        showToast('অর্ডার করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।', 'error');
     } finally {
         btn.innerText = "অর্ডার কনফার্ম করুন";
         btn.disabled = false;

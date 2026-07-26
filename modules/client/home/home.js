@@ -3,6 +3,8 @@ import { doc, getDoc, collection, getDocs, query, limit, orderBy } from "https:/
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { loadShopBranding } from '../../../utils/global-loader.js';
 import { t, getLang, onLangChange, translatePage } from '../../../utils/i18n.js';
+import { createEmptyState, injectEmptyStateStyles } from '../../../utils/empty-state.js';
+import { imgAttr } from '../../../utils/image-helper.js';
 
 // ডিফল্ট ডেটা (যদি এডমিন প্যানেলে কিছু সেট না করেন)
 const DEFAULT_HOME = {
@@ -261,12 +263,23 @@ async function loadFeatured() {
 
     const q = query(collection(db, "products"), orderBy("createdAt", "desc"), limit(4));
     const snap = await getDocs(q);
+    
+    if (snap.empty) {
+        injectEmptyStateStyles();
+        grid.innerHTML = createEmptyState('emptyProducts', {
+            title: t('noProductsYet'),
+            subtitle: t('noProductsHomeSub'),
+            ctaText: t('comingSoon'),
+        });
+        return;
+    }
+
     let html = '';
     snap.forEach(doc => {
         const p = doc.data();
         html += `
             <div class="product-card" onclick="window.location.href='product.html?id=${doc.id}'">
-                <div class="card-img-box"><img src="${p.image}"></div>
+                <div class="card-img-box"><img ${imgAttr(p.image, p.name)}></div>
                 <div class="card-info">
                     <h3>${p.name}</h3>
                     <p class="price">${t('price')} ${p.price}</p>

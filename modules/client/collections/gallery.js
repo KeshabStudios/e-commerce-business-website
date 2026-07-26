@@ -1,5 +1,7 @@
 import { db } from '../../../config/firebase-config.js';
 import { collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { createEmptyState, injectEmptyStateStyles } from '../../../utils/empty-state.js';
+import { imgAttr } from '../../../utils/image-helper.js';
 
 let allProducts = [];
 let currentCategory = 'all';
@@ -56,14 +58,20 @@ window.applyFilters = () => {
 function renderProducts(products) {
     const grid = document.getElementById('gallery-grid');
     if (products.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">দুঃখিত, কোনো প্রোডাক্ট পাওয়া যায়নি।</p>';
+        injectEmptyStateStyles();
+        grid.innerHTML = createEmptyState('emptyProducts', {
+            title: 'কোনো প্রোডাক্ট পাওয়া যায়নি',
+            subtitle: 'অন্য ক্যাটাগরি বা সার্চ কীওয়ার্ড দিয়ে দেখুন',
+            ctaText: 'সব প্রোডাক্ট দেখুন',
+            ctaLink: 'shop.html'
+        });
         return;
     }
 
     grid.innerHTML = products.map(p => `
         <div class="product-card" onclick="window.location.href='product.html?id=${p.id}'">
             <div class="card-img-box">
-                <img src="${p.image}" alt="${p.name}" loading="lazy">
+                <img ${imgAttr(p.image, p.name, '')}>
             </div>
             <div class="card-info">
                 <h3 class="card-title">${p.name}</h3>

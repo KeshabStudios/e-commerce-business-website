@@ -1,5 +1,9 @@
 import { db } from '../config/firebase-config.js';
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { setupGlobalFallback } from './image-helper.js';
+
+// সব ইমেজের জন্য গ্লোবাল ফলব্যাক সেটআপ
+setupGlobalFallback();
 
 export async function loadShopBranding() {
     // ১. লোকাল স্টোরেজ থেকে নাম চেক (ফাস্ট লোডিংয়ের জন্য)

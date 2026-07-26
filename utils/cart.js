@@ -1,11 +1,13 @@
 // utils/cart.js
+import { showToast, showConfirmToast } from './toast.js';
+
 export function addToCart(product) {
     let cart = JSON.parse(localStorage.getItem('cart')) || [];
     
     // চেক করা প্রোডাক্টটি ইতিমধ্যে আছে কিনা
     const existing = cart.find(item => item.id === product.id);
     if (existing) {
-        alert("এই পণ্যটি ইতিমধ্যে কার্টে আছে!");
+        showToast('এই পণ্যটি ইতিমধ্যে কার্টে আছে!', 'warning');
         return;
     }
 
@@ -13,10 +15,14 @@ export function addToCart(product) {
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCount();
     
-    // কার্টে যোগ করার পর একটি কনফার্মেশন বক্স দেখানো
-    if(confirm("✅ Added to bag! Do you want to view your cart now?")) {
-        window.location.href = 'cart.html';
-    }
+    // কনফার্মেশন টোস্ট দেখানো
+    showConfirmToast('✅ ব্যাগে যোগ করা হয়েছে! কার্ট দেখতে চান?', {
+        confirmText: 'হ্যাঁ, দেখব',
+        cancelText: 'পরে দেখব',
+        onConfirm: () => {
+            window.location.href = 'cart.html';
+        }
+    });
 }
 
 export function getCart() {

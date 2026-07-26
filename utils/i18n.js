@@ -84,6 +84,9 @@ const TRANSLATIONS = {
     priceLowToHigh: 'দাম (কম → বেশি)',
     priceHighToLow: 'দাম (বেশি → কম)',
     noProductsFound: 'কোনো প্রোডাক্ট পাওয়া যায়নি',
+    noProductsYet: 'এখনো কোনো প্রোডাক্ট যুক্ত হয়নি',
+    noProductsHomeSub: 'শীঘ্রই নতুন কালেকশন আসছে! আমাদের সাথে থাকুন।',
+    comingSoon: 'শীঘ্রই আসছে',
 
     /* ─── Auth ─── */
     loginWithGoogle: 'গুগল দিয়ে লগইন করুন',
@@ -179,6 +182,9 @@ const TRANSLATIONS = {
     priceLowToHigh: 'Price (Low → High)',
     priceHighToLow: 'Price (High → Low)',
     noProductsFound: 'No products found',
+    noProductsYet: 'No products added yet',
+    noProductsHomeSub: 'New collection coming soon! Stay tuned.',
+    comingSoon: 'Coming Soon',
 
     /* ─── Auth ─── */
     loginWithGoogle: 'Login with Google',

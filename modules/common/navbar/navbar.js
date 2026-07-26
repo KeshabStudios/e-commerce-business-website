@@ -90,16 +90,76 @@ export async function loadNavbar() {
 }
 
 function setupNavbarLogic() {
-    // ১. মোবাইল মেনু টগল
+    // ১. মোবাইল মেনু টগল + ওভারলে
     const hamburger = document.getElementById('mobile-menu-btn');
     const navMenu = document.getElementById('nav-menu');
 
+    // ওভারলে এলিমেন্ট তৈরি
+    let overlay = document.getElementById('nav-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'nav-overlay';
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(3px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    function openMenu() {
+        hamburger.classList.add('active');
+        navMenu.classList.add('active');
+        overlay.style.opacity = '1';
+        overlay.style.visibility = 'visible';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+        overlay.style.opacity = '0';
+        overlay.style.visibility = 'hidden';
+        document.body.style.overflow = '';
+    }
+
     if (hamburger) {
         hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
         });
     }
+
+    // ওভারলে ক্লিক করলে মেনু বন্ধ
+    overlay.addEventListener('click', closeMenu);
+
+    // মেনুর কোনো লিংক ক্লিক করলে মেনু বন্ধ (ESC কী)
+    navMenu.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('click', () => {
+            // ল্যাঙ্গুয়েজ বাটনে ক্লিক করলে মেনু বন্ধ হবে না
+            if (!el.closest('.lang-switcher-item')) {
+                closeMenu();
+            }
+        });
+    });
+
+    // ESC কী প্রেস করলে মেনু বন্ধ
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            closeMenu();
+        }
+    });
 
     // ২. কার্ট কাউন্ট আপডেট
     const cartCount = document.getElementById('cart-count');
