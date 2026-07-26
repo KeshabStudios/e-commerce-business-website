@@ -23,6 +23,15 @@
 - All Firebase reads/writes go through `utils/db-handler.js` (for the Realtime Database style) or direct Firestore calls via `config/firebase-config.js` exports.
 - Auth logic (login, logout, state monitoring) uses the exports from `config/firebase-config.js` only.
 
+## i18n — Language Switching (বাংলা / English)
+- All user-facing text is translatable via `utils/i18n.js`. The system supports **Bangla (`bn`)** and **English (`en`)**.
+- Add new translations as key-value pairs in the `TRANSLATIONS.bn` and `TRANSLATIONS.en` objects in `utils/i18n.js`.
+- **In HTML**: use `data-i18n="key"` attribute on any element whose text content should be translated, and `data-i18n-attr="placeholder"` for attribute translation.
+- **In JS**: import `{ t, getLang, switchLang, translatePage, onLangChange }` from `utils/i18n.js`. Call `t('key')` to get the translated string, and `translatePage()` to re-translate all `data-i18n` elements on the page.
+- Language preference is persisted in `localStorage` under `preferred_lang`.
+- The language switcher button is in the navbar (`modules/common/navbar/navbar.js`). It toggles between বাংলা and English.
+- When adding new text to any page, add a corresponding key in `utils/i18n.js` and use `data-i18n` or `t()`.
+
 ## Pages & Navigation
 - Each top-level page is an `.html` file in the project root (e.g., `index.html`, `shop.html`, `cart.html`, `admin.html`, `dashboard.html`).
 - Page-specific module JS is loaded via `<script type="module">` at the bottom of each HTML file.

@@ -19,21 +19,21 @@
         
         <!-- পেজ হেডার -->
         <div class="gallery-header">
-            <h2>আমাদের এক্সক্লুসিভ কালেকশন</h2>
+            <h2 data-i18n="newCollection">আমাদের এক্সক্লুসিভ কালেকশন</h2>
             <p>সেরা মানের পোশাক ও গয়নার সমাহার</p>
         </div>
 
         <!-- 👇 নতুন: সার্চ এবং সর্ট সেকশন -->
         <div class="shop-controls">
             <div class="search-box">
-                <input type="text" id="customer-search" placeholder="🔍 কি খুঁজছেন? (যেমন: বেনারসি, গোল্ড...)" onkeyup="applyFilters()">
+                <input type="text" id="customer-search" data-i18n-attr="placeholder" data-i18n="searchProducts" placeholder="🔍 কি খুঁজছেন? (যেমন: বেনারসি, গোল্ড...)" onkeyup="applyFilters()">
             </div>
             
             <div class="sort-box">
                 <select id="price-sort" onchange="applyFilters()">
-                    <option value="default">সাজান (Default)</option>
-                    <option value="low">দাম: কম থেকে বেশি</option>
-                    <option value="high">দাম: বেশি থেকে কম</option>
+                    <option value="default" data-i18n="sortBy">সাজান (Default)</option>
+                    <option value="low" data-i18n="priceLowToHigh">দাম: কম থেকে বেশি</option>
+                    <option value="high" data-i18n="priceHighToLow">দাম: বেশি থেকে কম</option>
                 </select>
             </div>
         </div>
@@ -48,7 +48,7 @@
 
         <!-- প্রোডাক্ট গ্রিড -->
         <div id="gallery-grid" class="product-grid">
-            <div class="loading-spinner">লোড হচ্ছে...</div>
+            <div class="loading-spinner" data-i18n="loading">লোড হচ্ছে...</div>
         </div>
     </div>
 
@@ -72,14 +72,14 @@
                 </div>
             </div>
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4 data-i18n="quickLinks">Quick Links</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Collection</a></li>
+                    <li><a href="index.html" data-i18n="home">Home</a></li>
+                    <li><a href="shop.html" data-i18n="collection">Collection</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h4>Contact Us</h4>
+                <h4 data-i18n="contactUs">Contact Us</h4>
                 <div class="contact-info">
                     <a href="#" id="f-phone-link" class="footer-contact-link">
                         <span id="f-phone">📞 Loading...</span>
@@ -92,7 +92,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; <span id="year">2025</span> <span id="f-copyright-name">SootBoot</span> | All Rights Reserved</p>
+            <p>&copy; <span id="year">2025</span> <span id="f-copyright-name">SootBoot</span> | <span data-i18n="allRightsReserved">All Rights Reserved</span></p>
         </div>
     </footer>
 
@@ -101,11 +101,13 @@
         // মেনুবার লোড করা
         import { loadNavbar } from './modules/common/navbar/navbar.js';
         import { initGallery } from './modules/client/collections/gallery.js';
+        import { translatePage } from './utils/i18n.js';
         import './utils/chat-loader.js';
         
         // নেভবার এবং গ্যালারি লোড করা
         loadNavbar();
         initGallery();
+        translatePage();
     </script>
 
     <!-- গ্লোবাল ব্র্যান্ডিং লোডার -->

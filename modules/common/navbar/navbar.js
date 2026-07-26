@@ -4,11 +4,14 @@ import { getCart } from '../../../utils/cart.js';
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { db } from '../../../config/firebase-config.js';
 import { isAdmin } from '../../../utils/auth-helper.js';
+import { t, switchLang, getLang, onLangChange, translatePage, initLang } from '../../../utils/i18n.js';
 
 // মেনুবার লোড করার ফাংশন
 export async function loadNavbar() {
     const navContainer = document.querySelector('.navbar');
     if (!navContainer) return;
+
+    initLang();
 
     // দোকানের তথ্য লোড করা
     let shopName = 'SootBoot';
@@ -25,6 +28,8 @@ export async function loadNavbar() {
     } catch (error) {
         console.log('Shop info load error:', error);
     }
+
+    const currentLang = getLang();
 
     navContainer.innerHTML = `
         <div class="nav-container">
@@ -45,27 +50,35 @@ export async function loadNavbar() {
             <ul class="nav-menu" id="nav-menu">
                 <li>
                     <a href="index.html" class="nav-link">
-                        <span class="icon">🏠</span> <span>Home</span>
+                        <span class="icon">🏠</span> <span data-i18n="home">${t('home')}</span>
                     </a>
                 </li>
                 <li>
                     <a href="shop.html" class="nav-link">
-                        <span class="icon">🛍️</span> <span>Collection</span>
+                        <span class="icon">🛍️</span> <span data-i18n="collection">${t('collection')}</span>
                     </a>
                 </li>
                 
                 <!-- কার্ট -->
                 <li>
                     <a href="cart.html" class="nav-link cart-btn">
-                        <span class="icon">🛒</span> <span>Cart</span>
+                        <span class="icon">🛒</span> <span data-i18n="cart">${t('cart')}</span>
                         <span class="cart-badge" id="cart-count">0</span>
                     </a>
+                </li>
+
+                <!-- ল্যাঙ্গুয়েজ সুইচার -->
+                <li class="lang-switcher-item">
+                    <button class="lang-toggle" id="lang-toggle-btn" title="${t('languageLabel')}">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-current">${currentLang === 'bn' ? 'বাংলা' : 'EN'}</span>
+                    </button>
                 </li>
 
                 <!-- লগইন / প্রোফাইল (ডাইনামিক) -->
                 <li id="auth-menu">
                     <button id="login-btn" class="btn-login">
-                        <span class="icon">🔑</span> <span>Login</span>
+                        <span class="icon">🔑</span> <span data-i18n="login">${t('login')}</span>
                     </button>
                 </li>
             </ul>
@@ -95,7 +108,22 @@ function setupNavbarLogic() {
         cartCount.innerText = cart.length;
     }
 
-    // ৩. লগইন বাটন লজিক
+    // ৩. ল্যাঙ্গুয়েজ টগল
+    const langBtn = document.getElementById('lang-toggle-btn');
+    if (langBtn) {
+        langBtn.addEventListener('click', () => {
+            const current = getLang();
+            const next = current === 'bn' ? 'en' : 'bn';
+            switchLang(next);
+            // বাটনের টেক্সট আপডেট
+            const label = langBtn.querySelector('.lang-current');
+            if (label) label.textContent = next === 'bn' ? 'বাংলা' : 'EN';
+            // নেভ লিংকগুলোর টেক্সট আপডেট
+            translatePage();
+        });
+    }
+
+    // ৪. লগইন বাটন লজিক
     const loginBtn = document.getElementById('login-btn');
     if (loginBtn) {
         loginBtn.addEventListener('click', async () => {
@@ -103,7 +131,7 @@ function setupNavbarLogic() {
         });
     }
 
-    // ৪. ইউজার চেক (প্রোফাইল ছবি ও নাম দেখানো)
+    // ৫. ইউজার চেক (প্রোফাইল ছবি ও নাম দেখানো)
     onAuthStateChanged(auth, async (user) => {
         const menu = document.getElementById('auth-menu');
         if (user) {
@@ -111,7 +139,7 @@ function setupNavbarLogic() {
             const userName = user.displayName.split(' ')[0];
 
             let html = `
-                <a href="profile.html" class="nav-link profile-link" title="My Profile">
+                <a href="profile.html" class="nav-link profile-link" title="${t('myProfile')}">
                     <img src="${userImg}" class="nav-user-img">
                     <span>${userName}</span>
                 </a>
@@ -120,7 +148,7 @@ function setupNavbarLogic() {
             const isUserAdmin = await isAdmin(user.email);
             if(isUserAdmin) {
                 html += `
-                    <a href="dashboard.html" class="admin-badge" title="Admin Dashboard">
+                    <a href="dashboard.html" class="admin-badge" title="${t('adminDashboard')}">
                         ⚙️
                     </a>
                 `;
@@ -128,7 +156,14 @@ function setupNavbarLogic() {
             menu.innerHTML = html;
         }
     });
-}
 
-// অটোমেটিক রান
-// loadNavbar(); // এটি কমেন্ট করা হলো কারণ এখন এটি async function
+    // ৬. ল্যাঙ্গুয়েজ পরিবর্তনে নেভবার টেক্সট আপডেট
+    onLangChange(() => {
+        translatePage();
+        const btn = document.getElementById('lang-toggle-btn');
+        if (btn) {
+            const label = btn.querySelector('.lang-current');
+            if (label) label.textContent = getLang() === 'bn' ? 'বাংলা' : 'EN';
+        }
+    });
+}

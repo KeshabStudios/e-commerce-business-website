@@ -2,6 +2,7 @@ import { db, auth } from '../../../config/firebase-config.js';
 import { doc, getDoc, collection, getDocs, query, limit, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { loadShopBranding } from '../../../utils/global-loader.js';
+import { t, getLang, onLangChange, translatePage } from '../../../utils/i18n.js';
 
 // ডিফল্ট ডেটা (যদি এডমিন প্যানেলে কিছু সেট না করেন)
 const DEFAULT_HOME = {
@@ -27,6 +28,33 @@ const DEFAULT_HOME = {
     ]
 };
 
+/** Translate data-i18n elements AND update dynamic text in home page */
+function translateHomePage() {
+    translatePage();
+    // স্লাইডার বাটন টেক্সট
+    document.querySelectorAll('.btn-hero').forEach(el => {
+        el.textContent = t('viewCollection');
+    });
+    // অফার বাটন টেক্সট
+    document.querySelectorAll('.btn-offer-sm').forEach(el => {
+        el.textContent = t('buyNow');
+    });
+    // সেকশন টাইটেল
+    const sectionTitles = {
+        'জনপ্রিয় ক্যাটাগরি': 'popularCategories',
+        'বিশেষ অফারসমূহ': 'specialOffers',
+        'নতুন কালেকশন': 'newCollection',
+        'আমাদের এক্সক্লুসিভ ভিডিও': 'ourExclusiveVideos',
+        'কেন আমাদের বাছবেন': 'whyChooseUs',
+        'গ্রাহকদের ভালোবাসা': 'customerReviews',
+        'লোড হচ্ছে...': 'loading',
+    };
+    document.querySelectorAll('.section-title, .loading-spinner').forEach(el => {
+        const key = sectionTitles[el.textContent.trim()];
+        if (key) el.textContent = t(key);
+    });
+}
+
 // মেইন ফাংশন যা সব লোড করবে
 export async function initHome() {
     loadShopBranding(); // দোকানের নাম লোড
@@ -34,6 +62,9 @@ export async function initHome() {
     loadHomeContent();  // স্লাইডার ও ব্যানার
     renderCategories(); // ক্যাটাগরি
     loadFeatured();     // প্রোডাক্ট
+
+    translateHomePage();
+    onLangChange(translateHomePage);
 }
 
 // ১. এডমিন চেক
@@ -67,7 +98,7 @@ async function loadHomeContent() {
         }
     }
     
-    sliderContainer.innerHTML = ''; 
+    sliderContainer.innerHTML = '';
     slidesData.forEach((slide, index) => {
         const div = document.createElement('div');
         div.className = `slide ${index === 0 ? 'active' : ''}`;
@@ -75,7 +106,7 @@ async function loadHomeContent() {
         div.innerHTML = `
             <div class="slide-content">
                 <h1>${slide.title}</h1>
-                <a href="shop.html" class="btn-hero">কালেকশন দেখুন</a>
+                <a href="shop.html" class="btn-hero">${t('viewCollection')}</a>
             </div>
         `;
         sliderContainer.appendChild(div);
@@ -107,7 +138,7 @@ async function loadHomeContent() {
                     <div class="offer-card-item" style="background-image: url('${off.img}')">
                         <div class="offer-mini-content">
                             <h3>${off.title || 'Special Offer'}</h3>
-                            <a href="shop.html" class="btn-offer-sm">এখনই কিনুন</a>
+                            <a href="shop.html" class="btn-offer-sm">${t('buyNow')}</a>
                         </div>
                     </div>
                 `;
@@ -116,7 +147,7 @@ async function loadHomeContent() {
 
         // যদি কোনো অফার না থাকে
         if (!hasOffer) {
-            offerContainer.innerHTML = '<p style="grid-column: 1/-1; color:#888; text-align:center; padding:40px;">বর্তমানে কোনো অফার নেই।</p>';
+            offerContainer.innerHTML = `<p style="grid-column: 1/-1; color:#888; text-align:center; padding:40px;" data-i18n="noOffersAvailable">${t('noOffersAvailable')}</p>`;
         }
     }
 
@@ -130,8 +161,8 @@ async function loadHomeContent() {
                 // লিঙ্ক থেকে এম্বেড কোড তৈরি
                 const embedHtml = `
                     <div class="insta-card">
-                        <blockquote class="instagram-media" 
-                            data-instgrm-permalink="${vidUrl}" 
+                        <blockquote class="instagram-media"
+                            data-instgrm-permalink="${vidUrl}"
                             data-instgrm-version="14">
                         </blockquote>
                     </div>
@@ -155,7 +186,8 @@ async function loadHomeContent() {
     const serviceContainer = document.getElementById('service-container');
     if (serviceContainer && data.services) {
         serviceContainer.innerHTML = '';
-        const icons = ['🚚', '💎', '🎧']; // ডিফল্ট আইকন
+        const defaultServices = [t('freeHomeDelivery'), t('premiumQuality'), t('customerSupport')];
+        const icons = ['🚚', '💎', '🎧'];
         data.services.forEach((serv, index) => {
             if(serv) {
                 serviceContainer.innerHTML += `
@@ -237,7 +269,7 @@ async function loadFeatured() {
                 <div class="card-img-box"><img src="${p.image}"></div>
                 <div class="card-info">
                     <h3>${p.name}</h3>
-                    <p class="price">₹ ${p.price}</p>
+                    <p class="price">${t('price')} ${p.price}</p>
                 </div>
             </div>
         `;

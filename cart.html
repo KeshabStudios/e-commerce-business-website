@@ -166,12 +166,12 @@
     <nav class="navbar"></nav>
 
     <div class="cart-wrapper">
-        <h2 class="cart-section-title">🛒 Your Shopping Bag</h2>
+        <h2 class="cart-section-title" data-i18n="yourCart">🛒 Your Shopping Bag</h2>
 
         <!-- বাম পাশ: আইটেম লিস্ট -->
         <div class="cart-items-list">
             <div id="cart-items">
-                <p style="text-align:center; padding:50px; color:#888;">Loading your bag...</p>
+                <p style="text-align:center; padding:50px; color:#888;" data-i18n="loading">Loading your bag...</p>
             </div>
             
             <!-- Continue Shopping Button -->
@@ -184,7 +184,7 @@
 
         <!-- ডান পাশ: চেকআউট সামারি -->
         <div class="checkout-card" id="checkout-section">
-            <h3>Order Summary</h3>
+            <h3 data-i18n="orderSummary">Order Summary</h3>
             <div class="summary-row" style="margin-top:20px;">
                 <span>Subtotal</span>
                 <span>₹ <span id="subtotal-price">0</span></span>
@@ -194,27 +194,27 @@
                 <span style="color:green; font-weight:bold;">FREE</span>
             </div>
             <div class="summary-row total-row">
-                <span>Total</span>
+                <span data-i18n="total">Total</span>
                 <span>₹ <span id="total-price">0</span></span>
             </div>
 
             <form id="checkout-form">
                 <div class="form-group">
-                    <label>Full Name</label>
+                    <label data-i18n="fullName">Full Name</label>
                     <input type="text" id="c-name" placeholder="Enter your name" required>
                 </div>
                 <div class="form-group">
-                    <label>Phone Number</label>
+                    <label data-i18n="phone">Phone Number</label>
                     <input type="tel" id="c-phone" placeholder="10-digit mobile number" required>
                 </div>
                 <div class="form-group">
-                    <label>Delivery Address 
+                    <label data-i18n="address">Delivery Address
                         <button type="button" onclick="getLocation()" class="btn-location">📍 Use Current Location</button>
                     </label>
                     <textarea id="c-address" rows="3" placeholder="House No, Street, Area, PIN..." required></textarea>
                     <p id="loc-status" style="font-size:0.8rem; margin-top:5px;"></p>
                 </div>
-                <button type="submit" class="btn-confirm">Confirm Order</button>
+                <button type="submit" class="btn-confirm" data-i18n="placeOrder">Confirm Order</button>
             </form>
         </div>
     </div>
@@ -236,16 +236,16 @@
 
             <!-- লিঙ্ক কলাম -->
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4 data-i18n="quickLinks">Quick Links</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Collection</a></li>
+                    <li><a href="index.html" data-i18n="home">Home</a></li>
+                    <li><a href="shop.html" data-i18n="collection">Collection</a></li>
                 </ul>
             </div>
 
             <!-- যোগাযোগ কলাম -->
             <div class="footer-col">
-                <h4>Contact Us</h4>
+                <h4 data-i18n="contactUs">Contact Us</h4>
                 <div class="contact-info">
                     <a href="#" id="f-phone-link" class="footer-contact-link">
                         <span id="f-phone">📞 ...</span>
@@ -258,7 +258,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; <span id="year">2025</span> <span id="f-copyright-name">SootBoot</span> | All Rights Reserved</p>
+            <p>&copy; <span id="year">2025</span> <span id="f-copyright-name">SootBoot</span> | <span data-i18n="allRightsReserved">All Rights Reserved</span></p>
         </div>
     </footer>
 
@@ -268,10 +268,12 @@
         import { getCart, clearCart, updateCartCount } from './utils/cart.js';
         import { db, auth } from './config/firebase-config.js';
         import { collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { translatePage, getLang, onLangChange } from './utils/i18n.js';
         import './utils/chat-loader.js';
 
         loadNavbar();
         loadShopBranding();
+        translatePage();
 
         function renderCart() {
             const cart = getCart();
@@ -282,8 +284,8 @@
             if (cart.length === 0) {
                 container.innerHTML = `
                     <div style="text-align:center; padding:50px; background:white; border-radius:20px;">
-                        <p style="font-size:1.5rem; color:#888;">Your bag is empty!</p>
-                        <a href="shop.html" class="btn-confirm" style="display:inline-block; width:auto; margin-top:20px; text-decoration:none;">Start Shopping</a>
+                        <p style="font-size:1.5rem; color:#888;" data-i18n="cartEmpty">Your bag is empty!</p>
+                        <a href="shop.html" class="btn-confirm" style="display:inline-block; width:auto; margin-top:20px; text-decoration:none;" data-i18n="startShopping">Start Shopping</a>
                     </div>
                 `;
                 checkoutCard.style.display = 'none';

@@ -20,30 +20,30 @@
 
     <!-- ২. ক্যাটাগরি সার্কেল -->
     <section class="category-section">
-        <h2 class="section-title">জনপ্রিয় ক্যাটাগরি</h2>
+        <h2 class="section-title" data-i18n="popularCategories">জনপ্রিয় ক্যাটাগরি</h2>
         <div class="category-grid" id="category-container"></div>
     </section>
 
     <!-- ৩. অফার ব্যানার সেকশন (১০টি অফারের জন্য) -->
     <section class="offer-grid-section">
-        <h2 class="section-title">বিশেষ অফারসমূহ</h2>
+        <h2 class="section-title" data-i18n="specialOffers">বিশেষ অফারসমূহ</h2>
         <div id="offer-banner-container" class="offer-grid">
             <!-- জাভাস্ক্রিপ্ট দিয়ে এখানে ১০টি অফার লোড হবে -->
-            <div class="loading-spinner">অফার লোড হচ্ছে...</div>
+            <div class="loading-spinner" data-i18n="loading">অফার লোড হচ্ছে...</div>
         </div>
     </section>
 
     <!-- ৪. ফিচারড প্রোডাক্ট -->
     <section class="featured-products">
-        <h2 class="section-title">নতুন কালেকশন</h2>
+        <h2 class="section-title" data-i18n="newCollection">নতুন কালেকশন</h2>
         <div class="product-grid" id="featured-grid">
-            <div class="loading-spinner">লোড হচ্ছে...</div>
+            <div class="loading-spinner" data-i18n="loading">লোড হচ্ছে...</div>
         </div>
     </section>
 
     <!-- ৫. ভিডিও গ্যালারি -->
     <section class="video-gallery-section">
-        <h2 class="section-title">আমাদের এক্সক্লুসিভ ভিডিও</h2>
+        <h2 class="section-title" data-i18n="ourExclusiveVideos">আমাদের এক্সক্লুসিভ ভিডিও</h2>
         <div class="video-grid" id="video-container">
             <!-- এখানে ভিডিও লোড হবে -->
         </div>
@@ -58,7 +58,7 @@
 
     <!-- ৭. গ্রাহকের মতামত -->
     <section class="review-section">
-        <h2 class="section-title">গ্রাহকদের ভালোবাসা</h2>
+        <h2 class="section-title" data-i18n="customerReviews">গ্রাহকদের ভালোবাসা</h2>
         <div class="review-grid" id="review-container">
             <!-- জাভাস্ক্রিপ্ট দিয়ে লোড হবে -->
         </div>
@@ -67,8 +67,8 @@
     <!-- ৬. ভিডিও / স্টোরি সেকশন -->
     <section class="video-section" style="background-image: url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1600');">
         <div class="video-overlay">
-            <h2>আমাদের গল্প</h2>
-            <p>ঐতিহ্যবাহী তাঁত শিল্পের এক অনন্য নিদর্শন</p>
+            <h2 data-i18n="ourStory">আমাদের গল্প</h2>
+            <p data-i18n="ourStoryTagline">ঐতিহ্যবাহী তাঁত শিল্পের এক অনন্য নিদর্শন</p>
         </div>
     </section>
 
@@ -91,17 +91,17 @@
 
             <!-- 2. Quick Links -->
             <div class="footer-col">
-                <h4>Quick Links</h4>
+                <h4 data-i18n="quickLinks">Quick Links</h4>
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="shop.html">Collection</a></li>
-                    <li><a href="admin.html">Admin Login</a></li>
+                    <li><a href="index.html" data-i18n="home">Home</a></li>
+                    <li><a href="shop.html" data-i18n="collection">Collection</a></li>
+                    <li><a href="admin.html" data-i18n="adminLogin">Admin Login</a></li>
                 </ul>
             </div>
 
             <!-- 3. Contact Us -->
             <div class="footer-col">
-                <h4>Contact Us</h4>
+                <h4 data-i18n="contactUs">Contact Us</h4>
                 <div class="contact-info">
                     <a href="#" id="f-phone-link" class="footer-contact-link">
                         <span id="f-phone">📞 Loading...</span>
@@ -116,7 +116,7 @@
 
         <!-- Copyright -->
         <div class="footer-bottom">
-            <p>&copy; <span id="year">2025</span> <span id="f-copyright-name">SootBoot</span> | All Rights Reserved</p>
+            <p>&copy; <span id="year">2025</span> <span id="f-copyright-name">SootBoot</span> | <span data-i18n="allRightsReserved">All Rights Reserved</span></p>
         </div>
     </footer>
 
