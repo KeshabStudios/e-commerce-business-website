@@ -169,9 +169,10 @@
             try { await loginWithGoogle(); } catch (e) { console.log(e); }
         };
 
-        // ইউজার চেক
+        // ইউজার চেক — নেভবার লোড হওয়ার পরে auth-menu সঠিকভাবে দেখানোর জন্য null চেক
         onAuthStateChanged(auth, (user) => {
             const menu = document.getElementById('auth-menu');
+            if (!menu) return; // নেভবার এখনো লোড হয়নি — পরে navbar.js নিজেই হ্যান্ডেল করবে
             if (user) {
                 menu.innerHTML = `<a href="profile.html" class="nav-link">👤 Profile</a>`;
                 if(user.email === "keshabsarkar2018@gmail.com") {
