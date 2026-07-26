@@ -66,35 +66,35 @@
 
                 <!-- 👇 নতুন: প্রোডাক্ট স্পেসিফিকেশন টেবিল -->
                 <div class="specs-box" style="background:#f9f9f9; padding:15px; border-radius:8px; margin-bottom:20px;">
-                    <p><strong>🎨 রঙ:</strong> <span id="view-color">...</span></p>
-                    <p><strong><span id="material-label">🧵 কাপড়</span>:</strong> <span id="view-material">...</span></p>
-                    <p><strong>📏 সাইজ:</strong> <span id="view-size">...</span></p>
+                    <p><strong><span data-i18n="color">🎨 রঙ</span>:</strong> <span id="view-color">...</span></p>
+                    <p><strong><span id="material-label" data-i18n="material">🧵 কাপড়</span>:</strong> <span id="view-material">...</span></p>
+                    <p><strong><span data-i18n="size">📏 সাইজ</span>:</strong> <span id="view-size">...</span></p>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="description-box">
-                    <h3>পণ্যের বিবরণ:</h3>
+                    <h3 data-i18n="productDescription">পণ্যের বিবরণ:</h3>
                     <p id="view-desc">...</p>
                 </div>
 
                 <!-- অ্যাকশন বাটন -->
                 <div class="action-buttons">
                     <div id="stock-status" style="margin-bottom: 10px; font-size: 0.9rem;"></div>
-                    <button class="btn btn-primary btn-lg" id="add-to-cart-btn" onclick="addToCartBtn()">
+                    <button class="btn btn-primary btn-lg" id="add-to-cart-btn" onclick="addToCartBtn()" data-i18n="addToCartBtn">
                         🛒 কার্টে যোগ করুন
                     </button>
-                    <button class="btn btn-whatsapp btn-lg" id="wa-order-btn" onclick="orderOnWhatsApp()">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="24"> 
+                    <button class="btn btn-whatsapp btn-lg" id="wa-order-btn" onclick="orderOnWhatsApp()" data-i18n="whatsAppOrder">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="24">
                         WhatsApp Order
                     </button>
                 </div>
 
                 <!-- অতিরিক্ত তথ্য -->
                 <div class="features-list">
-                    <div class="feat-item">🚚 সারা ভারতে ফ্রি ডেলিভারি</div>
-                    <div class="feat-item">💎 ১০০% অরিজিনাল প্রোডাক্ট</div>
-                    <div class="feat-item">🔄 ৭ দিনের সহজ রিটার্ন</div>
+                    <div class="feat-item" data-i18n="freeDelivery">🚚 সারা ভারতে ফ্রি ডেলিভারি</div>
+                    <div class="feat-item" data-i18n="originalProduct">💎 ১০০% অরিজিনাল প্রোডাক্ট</div>
+                    <div class="feat-item" data-i18n="easyReturn">🔄 ৭ দিনের সহজ রিটার্ন</div>
                 </div>
             </div>
         </div>
@@ -109,37 +109,37 @@
             <span class="close-modal" onclick="closeModal()">&times;</span>
             
             <div class="modal-header">
-                <h2>অর্ডার কনফার্ম করুন</h2>
-                <p>সঠিক তথ্য দিন যাতে আমরা দ্রুত পৌঁছে দিতে পারি</p>
+                <h2 data-i18n="orderConfirmTitle">অর্ডার কনফার্ম করুন</h2>
+                <p data-i18n="orderConfirmSub">সঠিক তথ্য দিন যাতে আমরা দ্রুত পৌঁছে দিতে পারি</p>
             </div>
 
             <form id="order-form">
                 <div class="form-group">
-                    <label>আপনার নাম</label>
-                    <input type="text" id="cust-name" placeholder="নাম লিখুন" required>
+                    <label data-i18n="yourName">আপনার নাম</label>
+                    <input type="text" id="cust-name" data-i18n-attr="placeholder" placeholder="নাম লিখুন" required>
                 </div>
 
                 <div class="form-group">
-                    <label>মোবাইল নম্বর</label>
-                    <input type="tel" id="cust-phone" placeholder="১০ সংখ্যার মোবাইল নম্বর" pattern="[0-9]{10}" required>
+                    <label data-i18n="mobileNumber">মোবাইল নম্বর</label>
+                    <input type="tel" id="cust-phone" data-i18n-attr="placeholder" placeholder="১০ সংখ্যার মোবাইল নম্বর" pattern="[0-9]{10}" required>
                 </div>
 
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <label>পূর্ণ ঠিকানা</label>
-                        <button type="button" onclick="getLocation()" class="btn-location">
+                        <label data-i18n="fullAddress">পূর্ণ ঠিকানা</label>
+                        <button type="button" onclick="getLocation()" class="btn-location" data-i18n="currentLocation">
                             📍 বর্তমান ঠিকানা নিন
                         </button>
                     </div>
-                    <textarea id="cust-address" rows="3" placeholder="বাসার নম্বর, রাস্তা, এলাকা, পিন কোড..." required></textarea>
+                    <textarea id="cust-address" rows="3" data-i18n-attr="placeholder" placeholder="বাসার নম্বর, রাস্তা, এলাকা, পিন কোড..." required></textarea>
                     <p id="loc-status" style="font-size:0.8rem; color:green; margin-top:5px;"></p>
                 </div>
 
                 <div class="payment-option">
-                    <label><input type="radio" checked> ক্যাশ অন ডেলিভারি (COD)</label>
+                    <label><input type="radio" checked> <span data-i18n="cod">ক্যাশ অন ডেলিভারি (COD)</span></label>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block">অর্ডার কনফার্ম করুন</button>
+                <button type="submit" class="btn btn-primary btn-block" data-i18n="orderConfirmBtn">অর্ডার কনফার্ম করুন</button>
             </form>
         </div>
     </div>
@@ -160,6 +160,7 @@
         import './modules/common/footer/footer.js';
         import { loadShopBranding } from './utils/global-loader.js';
         import { addToCart, updateCartCount } from './utils/cart.js';
+        import { t, translatePage, onLangChange } from './utils/i18n.js';
 
         // ফুটার ব্র্যান্ডিং লোড করা
         loadShopBranding();
@@ -221,15 +222,15 @@
 
                 if (p.qty <= 0) {
                     cartBtn.disabled = true;
-                    cartBtn.innerText = "🚫 Out of Stock";
+                    cartBtn.innerText = t('stockOut');
                     cartBtn.style.background = "#ccc";
                     
                     waBtn.disabled = true;
                     waBtn.style.opacity = "0.5";
                     
-                    stockStatus.innerHTML = `<span style="color:red; font-weight:bold;">Stock Out</span>`;
+                    stockStatus.innerHTML = `<span style="color:red; font-weight:bold;">${t('stockOutStatus')}</span>`;
                 } else {
-                    stockStatus.innerHTML = `<span style="color:green;">In Stock: ${p.qty} pcs</span>`;
+                    stockStatus.innerHTML = `<span style="color:green;">${t('inStockStatus')}: ${p.qty} ${t('pcs')}</span>`;
                 }
 
                 // 👇 হোয়াটসঅ্যাপ লিঙ্ক সেট করা
@@ -287,21 +288,43 @@
                 // নতুন ডেটা বসানো
                 document.getElementById('view-color').innerText = p.color || "N/A";
                 document.getElementById('view-material').innerText = p.material || "N/A";
-                document.getElementById('view-size').innerText = p.size || "Free Size";
+                document.getElementById('view-size').innerText = p.size || t('freeSize');
 
                 // ক্যাটাগরি অনুযায়ী লেবেল পরিবর্তন (স্মার্ট লজিক)
                 const materialLabel = document.getElementById('material-label');
                 
                 if (p.category === 'jewelry') {
                     // গয়না হলে
-                    materialLabel.innerHTML = '⚖️ ওজন/ধাতু'; 
+                    materialLabel.innerHTML = `<span data-i18n="materialJewelry">${t('materialJewelry')}</span>`;
                 } else {
                     // শাড়ি বা অন্যান্য হলে
-                    materialLabel.innerHTML = '🧵 কাপড়';
+                    materialLabel.innerHTML = `<span data-i18n="material">${t('material')}</span>`;
                 }
             }
         }
-        loadProduct();
+        loadProduct().then(() => translatePage());
+
+        // ল্যাঙ্গুয়েজ চেঞ্জ হলে ডায়নামিক কন্টেন্ট রি-রেন্ডার
+        onLangChange(() => {
+            const p = currentProduct;
+            if (!p || !p.id) return;
+            const stockStatus = document.getElementById('stock-status');
+            const cartBtn = document.getElementById('add-to-cart-btn');
+            if (p.qty <= 0) {
+                cartBtn.innerText = t('stockOut');
+                stockStatus.innerHTML = `<span style="color:red; font-weight:bold;">${t('stockOutStatus')}</span>`;
+            } else {
+                stockStatus.innerHTML = `<span style="color:green;">${t('inStockStatus')}: ${p.qty} ${t('pcs')}</span>`;
+            }
+            const materialLabel = document.getElementById('material-label');
+            if (p.category === 'jewelry') {
+                materialLabel.innerHTML = `<span data-i18n="materialJewelry">${t('materialJewelry')}</span>`;
+            } else {
+                materialLabel.innerHTML = `<span data-i18n="material">${t('material')}</span>`;
+            }
+            document.getElementById('view-size').innerText = p.size || t('freeSize');
+            translatePage();
+        });
 
         // ৩. ভিউ চেঞ্জ ফাংশন
         window.changeView = (type, url) => {
