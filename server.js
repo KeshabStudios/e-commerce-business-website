@@ -2,7 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = process.env.PORT || 3000;
+const PORT = parseInt(process.env.PORT, 10) || 3000;
 const PUBLIC_DIR = __dirname;
 
 const MIME_TYPES = {
@@ -54,6 +54,21 @@ const server = http.createServer((req, res) => {
     });
 });
 
-server.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}/`);
+function startServer(port) {
+    server.listen(port, () => {
+        console.log(`Server running at http://localhost:${port}/`);
+    });
+}
+
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        const nextPort = PORT + 1;
+        console.log(`Port ${PORT} is in use, trying port ${nextPort}...`);
+        startServer(nextPort);
+    } else {
+        console.error('Server error:', err);
+        process.exit(1);
+    }
 });
+
+startServer(PORT);
